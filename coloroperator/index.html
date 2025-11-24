@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Color Operator - An innovative color manipulation puzzle game that challenges your logic and creativity">
+    <meta name="keywords" content="Color Operator, puzzle game, color game, RedFoxLab">
+    
+    <!-- Resource Hints -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:title" content="Color Operator - RedFoxLab Studio">
+    <meta property="og:description" content="An innovative color manipulation puzzle game">
+    <meta property="og:image" content="">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="">
+    <meta property="twitter:title" content="Color Operator - RedFoxLab Studio">
+    <meta property="twitter:description" content="An innovative color manipulation puzzle game">
+    <meta property="twitter:image" content="">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="" id="canonical-link">
+    
+    <!-- Auto-set URLs for GitHub Pages -->
+    <script>
+        (function() {
+            // Get base URL (root of the site)
+            let pathname = window.location.pathname;
+            // Remove filename and go up one level to get site root
+            pathname = pathname.replace(/\/[^\/]*\/[^\/]*\.html?$/, '').replace(/\/$/, '') || '/';
+            const baseUrl = window.location.origin + pathname + (pathname === '/' ? '' : '/');
+            const currentUrl = window.location.href.split('?')[0].split('#')[0];
+            
+            // Set OG and Twitter URLs
+            document.querySelector('meta[property="og:url"]').setAttribute('content', currentUrl);
+            document.querySelector('meta[property="twitter:url"]').setAttribute('content', currentUrl);
+            
+            // Set OG and Twitter images (absolute URLs)
+            document.querySelector('meta[property="og:image"]').setAttribute('content', baseUrl + 'images/coloroperator/app_icon.jpeg');
+            document.querySelector('meta[property="twitter:image"]').setAttribute('content', baseUrl + 'images/coloroperator/app_icon.jpeg');
+            
+            // Set canonical URL
+            document.getElementById('canonical-link').setAttribute('href', currentUrl);
+        })();
+    </script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="../images/coloroperator/app_icon.jpeg">
+    <link rel="apple-touch-icon" href="../images/coloroperator/app_icon.jpeg">
+    
+    <title>Color Operator - RedFoxLab Studio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background-image: url('../images/background.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* Fallback gradient in case image doesn't load */
+            background-color: #667eea;
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(255,255,255,0.1) 1px, transparent 0),
+                url('../images/background.jpeg');
+            background-size: 40px 40px, cover;
+            background-position: center, center;
+            background-repeat: repeat, no-repeat;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #ef4444;
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json" id="game-schema">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Color Operator",
+        "description": "An innovative color manipulation puzzle game that challenges your logic and creativity",
+        "applicationCategory": "Game",
+        "operatingSystem": "iOS",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "RedFoxLab Studio",
+            "url": ""
+        },
+        "image": ""
+    }
+    </script>
+    <script type="application/ld+json" id="page-schema">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Color Operator - RedFoxLab Studio",
+        "url": "",
+        "description": "An innovative color manipulation puzzle game",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "RedFoxLab Studio",
+            "url": ""
+        }
+    }
+    </script>
+    <script>
+        // Update structured data URLs
+        (function() {
+            let pathname = window.location.pathname;
+            // Get site root (one level up from coloroperator/)
+            pathname = pathname.replace(/\/[^\/]*\/[^\/]*\.html?$/, '').replace(/\/$/, '') || '/';
+            const baseUrl = window.location.origin + pathname + (pathname === '/' ? '' : '/');
+            const siteUrl = window.location.origin + pathname;
+            const currentUrl = window.location.href.split('?')[0].split('#')[0];
+            
+            const gameSchema = JSON.parse(document.getElementById('game-schema').textContent);
+            gameSchema.publisher.url = siteUrl;
+            gameSchema.image = baseUrl + 'images/coloroperator/app_icon.jpeg';
+            document.getElementById('game-schema').textContent = JSON.stringify(gameSchema);
+            
+            const pageSchema = JSON.parse(document.getElementById('page-schema').textContent);
+            pageSchema.url = currentUrl;
+            pageSchema.isPartOf.url = siteUrl;
+            document.getElementById('page-schema').textContent = JSON.stringify(pageSchema);
+        })();
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Skip to Main Content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="../index.html" class="text-2xl font-bold text-gray-900">
+                        <span class="text-red-600">Red</span><span class="text-orange-500">Fox</span><span class="text-gray-700">Lab</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="../index.html" class="text-gray-700 hover:text-red-600 transition">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-red-600 transition">About</a>
+                    <a href="#support" class="text-gray-700 hover:text-red-600 transition">Support</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-red-600" aria-label="Toggle mobile menu" aria-expanded="false">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 pt-2 pb-3 space-y-1">
+                <a href="../index.html" class="block px-3 py-2 text-gray-700 hover:text-red-600">Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-red-600">About</a>
+                <a href="#support" class="block px-3 py-2 text-gray-700 hover:text-red-600">Support</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+    <!-- Hero Section -->
+    <section class="gradient-bg hero-pattern text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-6 flex justify-center">
+                <img src="../images/coloroperator/app_icon.jpeg" alt="Color Operator app icon" class="w-32 h-32 md:w-40 md:h-40 rounded-3xl shadow-2xl object-cover" fetchpriority="high" width="160" height="160">
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">Color Operator</h1>
+            <p class="text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto">
+                An innovative color manipulation puzzle game that challenges your logic and creativity
+            </p>
+        </div>
+    </section>
+
+    <!-- Game Introduction -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">About the Game</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-red-600 to-orange-500 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-12">
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full mb-4">
+                            <svg class="w-5 h-5 text-gray-700" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.05 20.28c-.98.95-2.05.88-3.08.41-1.09-.49-2.08-.96-3.24-1.44-1.88-.78-3.67-1.52-5.37-2.41C2.6 15.53 1 13.75 1 11.35c0-1.49.83-2.75 2.05-3.45.48-.28 1.02-.42 1.58-.42.38 0 .76.06 1.12.18.35.12.69.3 1 .52.31-.22.65-.4 1-.52.36-.12.74-.18 1.12-.18.56 0 1.1.14 1.58.42 1.22.7 2.05 1.96 2.05 3.45 0 2.4-1.6 4.18-4.06 5.49-1.7.89-3.49 1.63-5.37 2.41-1.16.48-2.15.95-3.24 1.44-1.03.47-2.1.54-3.08-.41-.95-.98-.88-2.05-.41-3.08.49-1.09.96-2.08 1.44-3.24.78-1.88 1.52-3.67 2.41-5.37C6.82 2.6 8.6 1 11 1c1.49 0 2.75.83 3.45 2.05.28.48.42 1.02.42 1.58 0 .38-.06.76-.18 1.12-.12.35-.3.69-.52 1 .22.31.4.65.52 1 .12.36.18.74.18 1.12 0 .56-.14 1.1-.42 1.58-.7 1.22-1.96 2.05-3.45 2.05-2.4 0-4.18-1.6-5.49-4.06-.89-1.7-1.63-3.49-2.41-5.37-.48-1.16-.95-2.15-1.44-3.24-.47-1.03-.54-2.1.41-3.08.98-.95 2.05-.88 3.08-.41 1.09.49 2.08.96 3.24 1.44 1.88.78 3.67 1.52 5.37 2.41C17.4 6.82 19 8.6 19 11c0 1.49-.83 2.75-2.05 3.45-.48.28-1.02.42-1.58.42-.38 0-.76-.06-1.12-.18-.35-.12-.69-.3-1-.52-.31.22-.65.4-1 .52-.36.12-.74.18-1.12.18-.56 0-1.1-.14-1.58-.42C9.75 13.83 8.49 13 7 13c-2.4 0-4.18 1.6-5.49 4.06-.89 1.7-1.63 3.49-2.41 5.37-.48 1.16-.95 2.15-1.44 3.24-.47 1.03-.54 2.1.41 3.08z"/>
+                            </svg>
+                            <span class="text-gray-700 font-semibold">iOS App</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Game Features</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-red-600 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Innovative color manipulation mechanics</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-red-600 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Rich level design</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-red-600 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Progressive difficulty challenges</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-red-600 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Beautiful visual effects</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg bg-white p-2">
+                        <img src="../images/coloroperator/color_operation_screenshot.png" alt="Color Operator game screenshot" class="w-full h-auto object-contain rounded-lg" loading="lazy" width="800" height="600">
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Gameplay</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Color Operator is a unique puzzle game where players need to manipulate colors to achieve objectives.
+                        Each level presents different challenges that require logical thinking and creativity to solve.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        The game controls are simple and intuitive, but as you progress through the levels, the difficulty gradually increases.
+                        Are you ready to take on the challenge?
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Support & Contact</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-red-600 to-orange-500 mx-auto mb-4"></div>
+                <p class="text-gray-600">Having issues? Need help? We're here for you</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Email Support</h3>
+                            <p class="text-gray-600 mb-4">Contact us via email</p>
+                            <a href="mailto:redfox.lab.studio@gmail.com" class="text-red-600 hover:text-red-700 font-semibold">
+                                redfox.lab.studio@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Feedback & Suggestions</h3>
+                            <p class="text-gray-600 mb-4">Share your thoughts and ideas</p>
+                            <a href="mailto:redfox.lab.studio@gmail.com" class="text-orange-600 hover:text-orange-700 font-semibold">
+                                redfox.lab.studio@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-2xl font-bold mb-4">
+                    <span class="text-red-600">Red</span><span class="text-orange-500">Fox</span><span class="text-gray-300">Lab</span>
+                </div>
+                <p class="text-gray-400 mb-4">Independent Creative Studio</p>
+                <div class="flex justify-center space-x-4 mb-4">
+                    <a href="../index.html" class="text-gray-400 hover:text-white transition">Home</a>
+                    <span class="text-gray-600">|</span>
+                    <a href="#support" class="text-gray-400 hover:text-white transition">Support</a>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    © 2024 RedFoxLab Studio. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            });
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    if (mobileMenu) {
+                        mobileMenu.classList.add('hidden');
+                        if (mobileMenuBtn) {
+                            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
