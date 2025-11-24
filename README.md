@@ -2,6 +2,8 @@
 
 Official website for RedFoxLab Studio, an independent creative studio developing games, tools, and digital experiences.
 
+**Production URL:** https://redfoxlab.pages.dev/
+
 ## Project Structure
 
 ```
